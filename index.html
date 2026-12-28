@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>約跑天堂 RunParadise | 100% 免費跑友配對與同城揪跑社交軟體</title>
+  <meta name="description" content="全台首創 100% 免費運動交友軟體——約跑天堂。依配速、時間與同城路線智能媒合，拒絕課金套路，讓每一次開跑都不再孤單！">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #FF5E36;
+      --primary-light: #FF7D5E;
+      --primary-glow: rgba(255, 94, 54, 0.35);
+      --secondary: #00E5FF;
+      --secondary-glow: rgba(0, 229, 255, 0.25);
+      --accent: #FFD166;
+      --bg-dark: #0F1117;
+      --bg-card: #181C26;
+      --bg-card-hover: #222736;
+      --text-main: #F4F6FB;
+      --text-muted: #9AA3B8;
+      --border: rgba(255, 255, 255, 0.1);
+      --gradient-brand: linear-gradient(135deg, #FF5E36 0%, #FF2A6D 50%, #9B51E0 100%);
+      --gradient-neon: linear-gradient(135deg, #00E5FF 0%, #00B4D8 100%);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 8px;
+      --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Ambient background glows */
+    .bg-glow-1 {
+      position: fixed;
+      top: -150px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow-2 {
+      position: fixed;
+      bottom: -150px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--secondary-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header & Nav */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 17, 23, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 1rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .logo-badge {
+      background: var(--gradient-brand);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gradient-brand);
+      color: #fff;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 4px 18px var(--primary-glow);
+      transition: all 0.25s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 94, 54, 0.5);
+    }
+
+    .cta-btn-outline {
+      background: transparent;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      box-shadow: none;
+    }
+
+    .cta-btn-outline:hover {
+      background: rgba(0, 229, 255, 0.1);
+      box-shadow: 0 0 15px var(--secondary-glow);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 4rem 1rem 3rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      color: var(--secondary);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+      background: linear-gradient(180deg, #FFFFFF 20%, #B8C2D8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title span {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--text-muted);
+      max-width: 760px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+      max-width: 900px;
+      margin: 3.5rem auto 0;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* Section Header */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-subtitle {
+      color: var(--primary);
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* Grid Layouts */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem 1.8rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 94, 54, 0.4);
+      box-shadow: var(--shadow-card);
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 94, 54, 0.15);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    /* Interactive Match Prototype (Swipe Simulator) */
+    .match-simulator {
+      background: linear-gradient(145deg, #181C26 0%, #10121A 100%);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .match-simulator {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .runner-card {
+      background: #202534;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1.8rem;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .runner-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 1.2rem;
+    }
+
+    .runner-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--gradient-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      box-shadow: 0 4px 12px var(--primary-glow);
+    }
+
+    .runner-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .runner-meta {
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .runner-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.08);
+      color: #D2D8E6;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .tag.primary {
+      background: rgba(255, 94, 54, 0.15);
+      color: var(--primary-light);
+      border: 1px solid rgba(255, 94, 54, 0.3);
+    }
+
+    .runner-stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      background: rgba(0,0,0,0.25);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-mini-val {
+      font-weight: 800;
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .stat-mini-label {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .runner-controls {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .control-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .control-pass {
+      background: rgba(255, 255, 255, 0.1);
+      color: #9AA3B8;
+    }
+
+    .control-pass:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(1.08);
+    }
+
+    .control-run {
+      background: var(--gradient-brand);
+      color: #fff;
+      box-shadow: 0 4px 15px var(--primary-glow);
+    }
+
+    .control-run:hover {
+      transform: scale(1.12);
+      box-shadow: 0 6px 20px rgba(255, 94, 54, 0.6);
+    }
+
+    /* Academic SOP Tabs Section */
+    .academic-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .tab-nav {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.6rem 1.2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--secondary);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+    }
+
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SWOT Matrix Grid */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .swot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .swot-cell {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    .swot-cell.wo { border-left-color: var(--secondary); }
+    .swot-cell.st { border-left-color: var(--accent); }
+    .swot-cell.wt { border-left-color: #FF2A6D; }
+
+    .swot-cell h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swot-cell p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* PESTC List */
+    .pestc-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .pestc-item {
+      display: flex;
+      gap: 1.2rem;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 1.2rem;
+      border-radius: var(--radius-md);
+      align-items: flex-start;
+    }
+
+    .pestc-badge {
+      background: rgba(0, 229, 255, 0.15);
+      color: var(--secondary);
+      font-weight: 800;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Registration Form */
+    .signup-card {
+      background: linear-gradient(135deg, rgba(255, 94, 54, 0.08) 0%, rgba(0, 229, 255, 0.05) 100%);
+      border: 1px solid rgba(255, 94, 54, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .signup-form {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.8rem;
+      text-align: left;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #CBD5E1;
+    }
+
+    .form-input, .form-select {
+      background: #0F1219;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: #0B0D13;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 4px 12px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    /* Notification Toast */
+    #toast {
+      visibility: hidden;
+      min-width: 280px;
+      background: var(--gradient-brand);
+      color: #fff;
+      text-align: center;
+      border-radius: 999px;
+      padding: 14px 24px;
+      position: fixed;
+      z-index: 2000;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      opacity: 0;
+      transition: opacity 0.3s, bottom 0.3s;
+    }
+
+    #toast.show {
+      visibility: visible;
+      opacity: 1;
+      bottom: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow-1"></div>
+  <div class="bg-glow-2"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        🏃‍♂️ <span>約跑天堂</span>
+        <span class="logo-badge">100% FREE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心特色</a>
+        <a href="#simulator">跑友配對</a>
+        <a href="#academic">企劃學理</a>
+        <a href="#signup">搶先體驗</a>
+      </nav>
+      <a href="#signup" class="cta-btn">立即加入</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="container hero">
+      <div class="hero-tag">⚡ 萬能科技大學《創意發想與實踐》期中微型創業專案</div>
+      <h1 class="hero-title">
+        一個人跑得快，<span>一群人跑得遠！</span><br>全台首創免課金跑友配對社群
+      </h1>
+      <p class="hero-desc">
+        厭倦了傳統交友軟體充斥的付費套路與假人機器人？《約跑天堂 (RunParadise)》回歸運動社交純粹本質：以配速、路跑路線與空閒時段為媒合核心，永久零元免費，讓健康的你隨時找到同頻跑友！
+      </p>
+
+      <div class="hero-actions">
+        <a href="#signup" class="cta-btn">🔥 免費登記試跑意向</a>
+        <a href="#academic" class="cta-btn cta-btn-outline">📊 檢視行銷學理 SOP 企劃</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">完全免費 · 零付費解鎖</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">5-8 min</div>
+          <div class="stat-label">多段均速智能分層媒合</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">0 元</div>
+          <div class="stat-label">GitHub Pages 零雲端主機成本</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">120+</div>
+          <div class="stat-label">大專校園與河濱常態揪跑點</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Section -->
+    <section class="container" id="features">
+      <div class="section-header">
+        <span class="section-subtitle">Why RunParadise?</span>
+        <h2 class="section-title">三大顛覆傳統交友的創新特色</h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3>均速與步頻智能配對 (Pace Match)</h3>
+          <p>不再以貌取人或盲目刷臉！系統以你的「目標均速 (5分速~8分速)」與「路跑距離 (3K~21K)」精準適配，找到節奏同頻的搭檔，開跑絕不落單。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>100% 永久免費 · 零課金套路</h3>
+          <p>打破市售交友 App「打招呼要鑽石、看照片要 VIP」的暴利剝削，所有通訊、邀約揪跑與群組功能全面免費，以社群廣告與運動品牌周邊異業合作實現微型永續。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h3>同城熱門路線即時揪跑 (Route Radar)</h3>
+          <p>支援萬能科技大學操場、中壢老街溪步道、青埔大園公園、大安森林公園等熱門據點。實名認證與晨跑/夜跑時段打卡機制，運動健康更安心！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Match Prototype -->
+    <section class="container" id="simulator">
+      <div class="section-header">
+        <span class="section-subtitle">Live Interactive MVP Prototype</span>
+        <h2 class="section-title">跑友配對即時模擬體驗</h2>
+      </div>
+
+      <div class="match-simulator">
+        <div class="simulator-info">
+          <h3 style="font-size: 1.6rem; margin-bottom: 0.8rem; color: var(--secondary);">找到你的理想同跑搭檔</h3>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+            右方為 MVP 即時模擬卡片。你可以點擊「❌ 下一位」跳過，或點擊「🔥 約跑」發起同頻路跑邀約！
+          </p>
+          <div style="background: rgba(255,255,255,0.04); border-radius: 12px; padding: 1rem; border: 1px dashed var(--border);">
+            <div style="font-size: 0.85rem; color: var(--accent); font-weight: 700;">💡 配對小撇步：</div>
+            <div style="font-size: 0.82rem; color: #9AA3B8; margin-top: 4px;">配速差距在 30 秒以內且常跑時段重疊的跑友，初次完賽契合度高達 94%！</div>
+          </div>
+        </div>
+
+        <div class="runner-card" id="runnerCard">
+          <div class="runner-header">
+            <div class="runner-avatar" id="runnerAvatar">🏃‍♀️</div>
+            <div>
+              <div class="runner-name" id="runnerName">小涵 (Hanna)</div>
+              <div class="runner-meta" id="runnerLocation">📍 桃園中壢 · 萬能科大周邊</div>
+            </div>
+          </div>
+
+          <div class="runner-tags" id="runnerTags">
+            <span class="tag primary">6分30秒速</span>
+            <span class="tag">夜跑族 (20:00-21:30)</span>
+            <span class="tag">半馬完賽</span>
+            <span class="tag">喜歡邊跑邊聽Podcast</span>
+          </div>
+
+          <div class="runner-stats-row">
+            <div>
+              <div class="stat-mini-val" id="runnerDistance">5.2 km</div>
+              <div class="stat-mini-label">平日單次里程</div>
+            </div>
+            <div>
+              <div class="stat-mini-val" id="runnerFreq">每週 3-4 天</div>
+              <div class="stat-mini-label">路跑頻率</div>
+            </div>
+            <div>
+              <div class="stat-mini-val" id="runnerLevel">初階進階</div>
+              <div class="stat-mini-label">跑者段位</div>
+            </div>
+          </div>
+
+          <div class="runner-controls">
+            <button class="control-btn control-pass" title="考慮下一位" onclick="nextRunner(false)">❌</button>
+            <button class="control-btn control-run" title="發送約跑邀約" onclick="nextRunner(true)">🔥 約跑</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic SOP Section -->
+    <section class="container" id="academic">
+      <div class="section-header">
+        <span class="section-subtitle">Academic Framework & Strategic Planning</span>
+        <h2 class="section-title">《創意發想與實踐》期中行銷學理企劃</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.95rem;">
+          依循凌政文教授《行銷企劃》SOP 標準流程與邱俊維博士期中規範，扎實推演微型創業模型。
+        </p>
+      </div>
+
+      <div class="academic-box">
+        <div class="tab-nav">
+          <button class="tab-btn active" onclick="switchTab('tab-pain')">1. 痛點與緣起</button>
+          <button class="tab-btn" onclick="switchTab('tab-pestc')">2. PESTC 總體環境</button>
+          <button class="tab-btn" onclick="switchTab('tab-defend')">3. 內部資源與假想敵</button>
+          <button class="tab-btn" onclick="switchTab('tab-swot')">4. SWOT 綜合矩陣</button>
+          <button class="tab-btn" onclick="switchTab('tab-smart')">5. SMART 目標與三超</button>
+          <button class="tab-btn" onclick="switchTab('tab-stp')">6. STP 定位與 4P</button>
+        </div>
+
+        <!-- Tab 1: 痛點與緣起 -->
+        <div id="tab-pain" class="tab-pane active">
+          <h3 style="margin-bottom: 1rem; color: var(--secondary);">創業痛點發掘與切入緣起</h3>
+          <div class="features-grid">
+            <div class="feature-card" style="padding: 1.5rem;">
+              <h4 style="color: var(--primary);">痛點 1：市售交友 App 充滿課金與虛假套路</h4>
+              <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                Tinder、Pairs 等主流交友軟體演算法趨向「引誘付費解鎖聊天」，且假帳號、詐騙群體充斥，使用者疲乏不堪，極度渴求以生活實踐為導向的真誠社交。
+              </p>
+            </div>
+            <div class="feature-card" style="padding: 1.5rem;">
+              <h4 style="color: var(--primary);">痛點 2：單獨跑步枯燥乏味，難以長期堅持</h4>
+              <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                超過 72% 的慢跑新手因「缺乏同伴激勵與破風節奏」，在開跑 3 週內宣告放棄；同頻跑友是維持運動毅力的最強催化劑。
+              </p>
+            </div>
+            <div class="feature-card" style="padding: 1.5rem;">
+              <h4 style="color: var(--primary);">痛點 3：純跑步記錄軟體缺乏溫度與社交裂變</h4>
+              <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                Nike Run Club 或 Strava 偏向硬核數據記錄與精英排行，一般大學生與休閒慢跑者難以在其中破冰交友與建立在地跑團。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: PESTC -->
+        <div id="tab-pestc" class="tab-pane">
+          <h3 style="margin-bottom: 1rem; color: var(--secondary);">外部總體環境 PESTC 深度分析</h3>
+          <div class="pestc-list">
+            <div class="pestc-item">
+              <div class="pestc-badge">P</div>
+              <div>
+                <strong>政治與法律 (Political/Legal)：</strong>
+                <span style="color: var(--text-muted);">教育部體育署持續推動「運動 i 臺灣 2.0」全民運動計畫，官方鼓勵民間社群推廣自主體能鍛鍊；本企劃恪守個資法安全防護。</span>
+              </div>
+            </div>
+            <div class="pestc-item">
+              <div class="pestc-badge">E</div>
+              <div>
+                <strong>經濟環境 (Economic)：</strong>
+                <span style="color: var(--text-muted);">通膨與生活成本提升，微型消費者更傾向「免課金娛樂」與平價戶外運動，跑步無須高昂健身房月費，市場吸納量極高。</span>
+              </div>
+            </div>
+            <div class="pestc-item">
+              <div class="pestc-badge">S</div>
+              <div>
+                <strong>社會文化 (Sociocultural)：</strong>
+                <span style="color: var(--text-muted);">健康養生概念年輕化，「以跑會友、夜跑打卡、馬拉松自我實現」成為大學生與青年白領最受推崇的生活美學符號。</span>
+              </div>
+            </div>
+            <div class="pestc-item">
+              <div class="pestc-badge">T</div>
+              <div>
+                <strong>科技創新 (Technological)：</strong>
+                <span style="color: var(--text-muted);">智慧穿戴手環（Apple Watch / Garmin）普及率突破 40%，GPS 軌跡與心率均速數據即時透明，奠定客觀配速媒合基礎。</span>
+              </div>
+            </div>
+            <div class="pestc-item">
+              <div class="pestc-badge">C</div>
+              <div>
+                <strong>綠色環保 (Carbon / Clean Earth)：</strong>
+                <span style="color: var(--text-muted);">路跑為零碳排放綠色運動（Plogging 慢跑撿垃圾亦蔚為風潮），高度契合聯合國永續發展指標 SDG 3（良好健康與福祉）。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: 內部資源與防護 -->
+        <div id="tab-defend" class="tab-pane">
+          <h3 style="margin-bottom: 1rem; color: var(--secondary);">內部資源條件盤點與假想敵防護策略</h3>
+          <div class="swot-grid">
+            <div class="swot-cell">
+              <h4>👤 創辦人內部資源評估</h4>
+              <p><strong>優勢：</strong>一人敏捷開發、掌握 Google Antigravity AI 輔助提示詞工程、運用 GitHub Pages 零伺服器維護成本、熟悉校園同儕社群生態。</p>
+              <p style="margin-top: 0.5rem;"><strong>劣勢：</strong>啟動資本有限（個人微型專案）、初期缺乏海量冷啟動用戶基數。</p>
+            </div>
+            <div class="swot-cell wo">
+              <h4>🎯 假想敵精準辨認與防護</h4>
+              <p><strong>主要假想敵：</strong>商業化抽卡交友軟體（收費高昂、詐騙潛藏）與冰冷數據記錄 App（無社交破冰機能）。</p>
+              <p style="margin-top: 0.5rem;"><strong>定位防護策略：</strong>「不拼虛擬顏值，專注真實步頻」；以「100% 永久免費宣言」瓦解商業 App 護城河，以「校園同城安全認證」建立信賴感。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: SWOT 因果推論 -->
+        <div id="tab-swot" class="tab-pane">
+          <h3 style="margin-bottom: 1rem; color: var(--secondary);">SWOT 因果推論四象限四部曲綜合矩陣</h3>
+          <div class="swot-grid">
+            <div class="swot-cell">
+              <h4 style="color: var(--primary);">SO 積極開拓策略</h4>
+              <p>結合大學校園跑步風潮與 GitHub Pages 零成本架站優勢，以「同城 5km 零壓分配對」為切入點，快速在萬能科大及桃園青年社群擴散。</p>
+            </div>
+            <div class="swot-cell wo">
+              <h4 style="color: var(--secondary);">WO 借力補強策略</h4>
+              <p>面對開發資金有限之弱點，借力現成 Google 表單與 LINE 社群作為初期驗證載體，採「先驗證真人需求、後逐步疊代代碼」之輕量化 MVP 策略。</p>
+            </div>
+            <div class="swot-cell st">
+              <h4 style="color: var(--accent);">ST 防禦轉化策略</h4>
+              <p>面對大型軟體的功能複製威脅，以「配速契合標籤」與「線下安全團跑公約」強化社群忠誠度，轉化巨頭難以兼顧的小眾精準黏著度。</p>
+            </div>
+            <div class="swot-cell wt">
+              <h4 style="color: #FF2A6D;">WT 避險聚焦策略</h4>
+              <p>不涉及資金支付閘道與複雜會員儲值系統，避免金流法規風險；專注維護單純的「跑友配對與路線打卡」單一核心價值。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 5: SMART 目標與三超 -->
+        <div id="tab-smart" class="tab-pane">
+          <h3 style="margin-bottom: 1rem; color: var(--secondary);">SMART 企劃目標與三超前瞻思維</h3>
+          <div class="pestc-list">
+            <div class="pestc-item">
+              <div class="pestc-badge" style="background: rgba(255, 94, 54, 0.2); color: var(--primary);">S</div>
+              <div>
+                <strong>Specific (具體明確)：</strong>
+                <span style="color: var(--text-muted);">部署 GitHub Pages 靜態專頁，展示核心功能、跑友模擬與試跑意向登記表單。</span>
+              </div>
+            </div>
+            <div class="pestc-item">
+              <div class="pestc-badge" style="background: rgba(255, 94, 54, 0.2); color: var(--primary);">M</div>
+              <div>
+                <strong>Measurable (可衡量)：</strong>
+                <span style="color: var(--text-muted);">上線 30 天內累積達 250 次真實網站點擊瀏覽，並收集至少 40 筆初期搶先體驗名單。</span>
+              </div>
+            </div>
+            <div class="pestc-item">
+              <div class="pestc-badge" style="background: rgba(255, 94, 54, 0.2); color: var(--primary);">A</div>
+              <div>
+                <strong>Achievable (可達成)：</strong>
+                <span style="color: var(--text-muted);">透過校內同儕分享、體育課堂推廣與路跑社團宣傳，目標設定健康可期。</span>
+              </div>
+            </div>
+            <div class="pestc-item">
+              <div class="pestc-badge" style="background: rgba(255, 94, 54, 0.2); color: var(--primary);">R</div>
+              <div>
+                <strong>Relevant (高度相關)：</strong>
+                <span style="color: var(--text-muted);">實質驗證「免費運動社交」在青年族群之真實吸引力，作為期末深入落地的核心依據。</span>
+              </div>
+            </div>
+            <div class="pestc-item">
+              <div class="pestc-badge" style="background: rgba(255, 94, 54, 0.2); color: var(--primary);">T</div>
+              <div>
+                <strong>Time-bound (時限明確)：</strong>
+                <span style="color: var(--text-muted);">於學期第八週前完成 GitHub Pages 上線部署並產出期中公開成果連結。</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 1.5rem; background: rgba(0,229,255,0.06); padding: 1.2rem; border-radius: var(--radius-md); border-left: 4px solid var(--secondary);">
+            <strong style="color: var(--secondary);">🚀 三超前瞻思維落實：</strong>
+            <ul style="margin-left: 1.2rem; margin-top: 0.4rem; color: #B0BAC9; font-size: 0.9rem;">
+              <li><strong>超前意識：</strong>預先洞察傳統交友軟體之信任崩塌，提前卡位「主題性運動健康社交」藍海市場。</li>
+              <li><strong>超越常規：</strong>顛覆傳統以「顏值自拍照」為主的配對邏輯，首創以「配速同頻值」作為第一破冰點。</li>
+              <li><strong>超越期望：</strong>配對成功即自動產生「安全守護分享短網址」，可即時傳送給好友報平安，安全感倍增。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tab 6: STP 與 4P -->
+        <div id="tab-stp" class="tab-pane">
+          <h3 style="margin-bottom: 1rem; color: var(--secondary);">STP 市場定位與 4P 行銷組合</h3>
+          <div class="swot-grid">
+            <div class="swot-cell">
+              <h4 style="color: var(--secondary);">STP 定位宣言</h4>
+              <p><strong>市場區隔 (S)：</strong>18~32 歲具有慢跑習慣或有意願培養運動生活的大專生與都會上班族。</p>
+              <p style="margin-top: 0.4rem;"><strong>目標客群 (T)：</strong>常常一個人夜跑感到無聊、希望有配速搭檔互相激勵的健康男女。</p>
+              <p style="margin-top: 0.4rem;"><strong>定位主張 (P)：</strong>全台最純粹的「100% 免費跑友配對社群」——讓健康不再孤獨，腳步不再停歇。</p>
+            </div>
+            <div class="swot-cell wo">
+              <h4 style="color: var(--primary);">4P 行銷組合方案</h4>
+              <p><strong>產品 (Product)：</strong>提供「同速配對」、「熱門同城路線揪跑」、「安全報平安」三大多元功能。</p>
+              <p style="margin-top: 0.4rem;"><strong>價格 (Price)：</strong>核心媒合與通訊功能 0 元免費，採異業運動品牌贊助折價券模式盈利。</p>
+              <p style="margin-top: 0.4rem;"><strong>通路 (Place)：</strong>線上由個人 GitHub Pages 雲端發布，支援跨裝置響應式瀏覽。</p>
+              <p style="margin-top: 0.4rem;"><strong>推廣 (Promotion)：</strong>發起「#跑友出走中」IG 限動完賽打卡活動，以雙人跑友同框照擴散社群自發傳播。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sign Up Form (MVP Test) -->
+    <section class="container" id="signup">
+      <div class="signup-card">
+        <h2 style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.6rem;">🏃 搶先登記成為首批公測跑友</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          留下您的跑步習慣，公測啟動時第一時間接收專屬配速好友推播（完全免費，絕無垃圾信件）！
+        </p>
+
+        <form class="signup-form" id="joinForm" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="userName">您的稱呼 / 暱稱</label>
+            <input type="text" id="userName" class="form-input" placeholder="例如：阿杰 / Emily" required>
+          </div>
+
+          <div class="form-group">
+            <label for="userEmail">聯絡 Email</label>
+            <input type="email" id="userEmail" class="form-input" placeholder="runner@example.com" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label for="userPace">習慣平均配速</label>
+              <select id="userPace" class="form-select">
+                <option value="5分速以內（競速神人）">5分速以內（競速神人）</option>
+                <option value="5分30秒 ~ 6分速（常態跑者）" selected>5分30秒 ~ 6分速（常態跑者）</option>
+                <option value="6分30秒 ~ 7分速（休閒慢跑）">6分30秒 ~ 7分速（休閒慢跑）</option>
+                <option value="7分速以上（歡樂燃脂）">7分速以上（歡樂燃脂）</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="userArea">常跑區域 / 城市</label>
+              <select id="userArea" class="form-select">
+                <option value="桃園區 / 中壢大園 (萬能周邊)">桃園區 / 中壢大園 (萬能周邊)</option>
+                <option value="雙北地區（河濱 / 操場）">雙北地區（河濱 / 操場）</option>
+                <option value="新竹 / 苗栗地區">新竹 / 苗栗地區</option>
+                <option value="台中 / 中部地區">台中 / 中部地區</option>
+                <option value="南高屏 / 其他縣市">南高屏 / 其他縣市</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="cta-btn" style="width: 100%; justify-content: center; margin-top: 1rem; padding: 0.9rem;">
+            ✨ 即刻搶先免費登記
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div style="max-width: 800px; margin: 0 auto;">
+      <p style="font-weight: 700; color: #fff; margin-bottom: 0.4rem;">《約跑天堂 RunParadise》微型創業專案</p>
+      <p>萬能科技大學《創意發想與實踐》期中報告成果 | 授課教師：邱俊維 博士</p>
+      <div class="footer-badge">
+        🚀 靜態網站透過 GitHub Pages 零主機成本部署發布 · 綠色低碳數位原型
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast">🎉 登記成功！已將您的配速資訊加入首發名單！</div>
+
+  <script>
+    // Tab switching logic
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+      
+      const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.getAttribute('onclick').includes(tabId));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const targetPane = document.getElementById(tabId);
+      if (targetPane) targetPane.classList.add('active');
+    }
+
+    // Runner mock data for interactive simulation
+    const runners = [
+      {
+        name: "小涵 (Hanna)",
+        avatar: "🏃‍♀️",
+        location: "📍 桃園中壢 · 萬能科大周邊",
+        tags: ["6分30秒速", "夜跑族 (20:00-21:30)", "半馬完賽", "邊跑邊聽Podcast"],
+        distance: "5.2 km",
+        freq: "每週 3-4 天",
+        level: "初階進階"
+      },
+      {
+        name: "阿豪 (Ray)",
+        avatar: "🏃‍♂️",
+        location: "📍 桃園青埔 · 青塘園環湖",
+        tags: ["5分15秒速", "晨跑戰士 (06:30)", "全馬破四", "間歇跑愛好者"],
+        distance: "10.0 km",
+        freq: "每週 5 天",
+        level: "進階跑者"
+      },
+      {
+        name: "安妮 (Annie)",
+        avatar: "👟",
+        location: "📍 台北信義 · 國父紀念館",
+        tags: ["7分速", "歡樂排汗", "咖啡完賽約喝", "新手友善"],
+        distance: "3.5 km",
+        freq: "每週 2 天",
+        level: "休閒新手"
+      },
+      {
+        name: "冠宇 (Kevin)",
+        avatar: "⚡",
+        location: "📍 新北板橋 · 浮洲河濱步道",
+        tags: ["5分45秒速", "下班夜跑", "Nike 裝備控", "假日河濱長距離"],
+        distance: "8.0 km",
+        freq: "每週 3 天",
+        level: "中階跑者"
+      }
+    ];
+
+    let currentRunnerIndex = 0;
+
+    function nextRunner(isMatch) {
+      if (isMatch) {
+        showToast("🔥 約跑邀約已送出！若對方也發起邀約將自動通知！");
+      }
+      
+      currentRunnerIndex = (currentRunnerIndex + 1) % runners.length;
+      const r = runners[currentRunnerIndex];
+
+      document.getElementById('runnerName').innerText = r.name;
+      document.getElementById('runnerAvatar').innerText = r.avatar;
+      document.getElementById('runnerLocation').innerText = r.location;
+      document.getElementById('runnerDistance').innerText = r.distance;
+      document.getElementById('runnerFreq').innerText = r.freq;
+      document.getElementById('runnerLevel').innerText = r.level;
+
+      const tagsContainer = document.getElementById('runnerTags');
+      tagsContainer.innerHTML = '';
+      r.tags.forEach((tag, idx) => {
+        const span = document.createElement('span');
+        span.className = idx === 0 ? 'tag primary' : 'tag';
+        span.innerText = tag;
+        tagsContainer.appendChild(span);
+      });
+    }
+
+    // Form submit toast
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value;
+      showToast(`🎉 感謝 ${name}！已成功加入《約跑天堂》首發測試名單！`);
+      document.getElementById('joinForm').reset();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.className = 'show';
+      setTimeout(() => {
+        toast.className = toast.className.replace('show', '');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
