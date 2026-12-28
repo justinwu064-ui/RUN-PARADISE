@@ -670,6 +670,654 @@
       opacity: 1;
       bottom: 40px;
     }
+
+    /* Final Report Upgrade Section Styles */
+    .final-banner {
+      background: linear-gradient(135deg, rgba(255, 94, 54, 0.14) 0%, rgba(155, 81, 224, 0.12) 50%, rgba(0, 229, 255, 0.1) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .sop-progress-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .sop-progress-track {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sop-step {
+      background: rgba(15, 17, 23, 0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .sop-step.done {
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .sop-step.current {
+      border-color: rgba(0, 229, 255, 0.65);
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.15);
+    }
+
+    .sop-step-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+
+    .badge-done {
+      background: rgba(34, 197, 94, 0.18);
+      color: #4ADE80;
+    }
+
+    .badge-new {
+      background: rgba(0, 229, 255, 0.18);
+      color: var(--secondary);
+    }
+
+    .final-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .jump-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .jump-pill:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: rgba(0, 229, 255, 0.1);
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      margin-bottom: 2rem;
+      scroll-margin-top: 90px;
+    }
+
+    @media (max-width: 640px) {
+      .module-card {
+        padding: 1.4rem;
+      }
+    }
+
+    .module-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .module-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .module-num {
+      background: var(--gradient-brand);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .module-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .module-tag {
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--secondary);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Onion Model */
+    .onion-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+
+    @media (max-width: 860px) {
+      .onion-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .onion-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+    }
+
+    .onion-ring {
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 1rem;
+    }
+
+    .onion-outer {
+      width: 268px;
+      height: 268px;
+      background: rgba(155, 81, 224, 0.14);
+      border: 2px dashed rgba(155, 81, 224, 0.65);
+    }
+
+    .onion-outer-label {
+      position: absolute;
+      top: 16px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #D8B4FE;
+      letter-spacing: 0.5px;
+    }
+
+    .onion-middle {
+      width: 192px;
+      height: 192px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 2px solid rgba(0, 229, 255, 0.55);
+      margin-top: 14px;
+    }
+
+    .onion-middle-label {
+      position: absolute;
+      top: 16px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+
+    .onion-core {
+      width: 108px;
+      height: 108px;
+      background: var(--gradient-brand);
+      box-shadow: 0 0 24px var(--primary-glow);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      line-height: 1.3;
+      margin-top: 14px;
+    }
+
+    .onion-details {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .onion-item {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      border-left: 4px solid var(--primary);
+    }
+
+    .onion-item.middle { border-left-color: var(--secondary); }
+    .onion-item.outer { border-left-color: #9B51E0; }
+
+    .blindspot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .blindspot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .blindspot-card {
+      background: rgba(255, 42, 109, 0.05);
+      border: 1px solid rgba(255, 42, 109, 0.25);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+    }
+
+    .blindspot-fix {
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+      font-size: 0.9rem;
+      color: #CBD5E1;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(15, 17, 23, 0.55);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.88rem;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .data-table th {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .data-table .total-row td {
+      background: rgba(0, 229, 255, 0.07);
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .finance-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .finance-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bep-box {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.09) 0%, rgba(255, 94, 54, 0.08) 100%);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .bep-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .bep-stat {
+      background: rgba(15, 17, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem;
+      text-align: center;
+    }
+
+    .bep-stat-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bep-stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .bep-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.14);
+    }
+
+    @media (max-width: 640px) {
+      .bep-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #CBD5E1;
+      margin-bottom: 0.35rem;
+    }
+
+    .range-input {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Risk Cards */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    .risk-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .risk-card.high { border-top-color: #FF2A6D; }
+    .risk-card.mid { border-top-color: var(--accent); }
+    .risk-card.low { border-top-color: var(--secondary); }
+
+    .risk-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      background: rgba(255, 209, 102, 0.15);
+      color: var(--accent);
+    }
+
+    .risk-card.high .risk-badge {
+      background: rgba(255, 42, 109, 0.18);
+      color: #FF6B9A;
+    }
+
+    /* Gantt Chart */
+    .gantt-wrap {
+      overflow-x: auto;
+    }
+
+    .gantt-grid {
+      min-width: 760px;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .gantt-row {
+      display: grid;
+      grid-template-columns: 240px repeat(12, 1fr);
+      align-items: center;
+      gap: 4px;
+    }
+
+    .gantt-head {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .gantt-head.task-col {
+      text-align: left;
+      padding-left: 0.5rem;
+      color: var(--secondary);
+    }
+
+    .gantt-task-info {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.75rem;
+    }
+
+    .gantt-task-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .gantt-task-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .gantt-cells {
+      grid-column: 2 / span 12;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: var(--radius-sm);
+      padding: 6px 4px;
+      position: relative;
+    }
+
+    .gantt-bar {
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      padding: 0 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .bar-p1 { grid-column: 1 / span 3; background: linear-gradient(90deg, #9B51E0, #7C3AED); }
+    .bar-p2 { grid-column: 4 / span 3; background: linear-gradient(90deg, #00B4D8, #00E5FF); color: #0B1220; }
+    .bar-p3 { grid-column: 7 / span 3; background: linear-gradient(90deg, #FF5E36, #FF2A6D); }
+    .bar-p4 { grid-column: 10 / span 3; background: linear-gradient(90deg, #22C55E, #10B981); }
+
+    .gantt-milestones {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .milestone-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      font-size: 0.84rem;
+    }
+
+    /* Promo & PR */
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+    }
+
+    @media (max-width: 820px) {
+      .promo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .promo-panel {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+
+    .promo-list {
+      margin-top: 0.9rem;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+
+    .promo-list li {
+      list-style: none;
+      padding-left: 1.3rem;
+      position: relative;
+    }
+
+    .promo-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--secondary);
+      font-weight: 800;
+    }
+
+    /* KPI Dashboard */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .kpi-card {
+      background: rgba(15, 17, 23, 0.7);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card.d30 { border-top: 4px solid var(--secondary); }
+    .kpi-card.d60 { border-top: 4px solid var(--accent); }
+    .kpi-card.d90 { border-top: 4px solid #4ADE80; }
+
+    .kpi-phase {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .kpi-bar-row {
+      margin-top: 0.8rem;
+    }
+
+    .kpi-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #CBD5E1;
+      margin-bottom: 4px;
+    }
+
+    .kpi-progress {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .kpi-progress-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .pivot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    @media (max-width: 768px) {
+      .pivot-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pivot-alert {
+      background: rgba(255, 42, 109, 0.08);
+      border: 1px solid rgba(255, 42, 109, 0.35);
+      border-left: 4px solid #FF2A6D;
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -686,7 +1334,11 @@
       <nav class="nav-links">
         <a href="#features">核心特色</a>
         <a href="#simulator">跑友配對</a>
-        <a href="#academic">企劃學理</a>
+        <a href="#academic">期中企劃</a>
+        <a href="#final-upgrade" style="color: var(--secondary);">期末升級</a>
+        <a href="#final-finance">損益試算</a>
+        <a href="#final-gantt">執行甘特圖</a>
+        <a href="#final-kpi">KPI 儀表板</a>
         <a href="#signup">搶先體驗</a>
       </nav>
       <a href="#signup" class="cta-btn">立即加入</a>
@@ -696,7 +1348,7 @@
   <main>
     <!-- Hero Section -->
     <section class="container hero">
-      <div class="hero-tag">⚡ 萬能科技大學《創意發想與實踐》期中微型創業專案</div>
+      <div class="hero-tag">🏆 萬能科技大學《創意發想與實踐》期中＋期末完整微型創業專案</div>
       <h1 class="hero-title">
         一個人跑得快，<span>一群人跑得遠！</span><br>全台首創免課金跑友配對社群
       </h1>
@@ -707,6 +1359,7 @@
       <div class="hero-actions">
         <a href="#signup" class="cta-btn">🔥 免費登記試跑意向</a>
         <a href="#academic" class="cta-btn cta-btn-outline">📊 檢視行銷學理 SOP 企劃</a>
+        <a href="#final-upgrade" class="cta-btn cta-btn-outline" style="border-color: var(--accent); color: var(--accent);">🏆 前往期末實踐升級專區</a>
       </div>
 
       <div class="hero-stats">
@@ -1014,6 +1667,626 @@
       </div>
     </section>
 
+    <!-- Final Report Upgrade Section (SOP Stage 4 & 5) -->
+    <section class="container" id="final-upgrade">
+      <div class="section-header">
+        <span class="section-subtitle">Final Report Upgrade · SOP Stage 4 &amp; Stage 5</span>
+        <h2 class="section-title">🏆 期末實踐升級專區：完整商業企劃與落地控管</h2>
+        <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.95rem; max-width: 780px; margin-left: auto; margin-right: auto;">
+          延續期中報告（階段 1～3）既有成果，依循曾光華教授《行銷企劃》SOP 五階段架構，無縫補齊【階段 4 執行與控制】與【階段 5 完整企劃整合與發布】六大實戰模組，讓《約跑天堂 RunParadise》從企劃草案進化為可驗證、可獲利、可控管的微型創業專案。
+        </p>
+      </div>
+
+      <!-- SOP Progress Overview Banner -->
+      <div class="final-banner">
+        <div style="font-weight: 800; font-size: 1.05rem; color: #fff;">
+          📊 行銷企劃五大階段整合總覽（期中保留＋期末升級）
+        </div>
+        <div class="sop-progress-track">
+          <div class="sop-step done">
+            <span class="sop-step-badge badge-done">✅ 期中完成</span>
+            <div style="font-weight: 700; color: #fff;">階段 1：啟動與分析</div>
+            <div style="color: var(--text-muted); margin-top: 2px;">痛點、PESTC、SWOT</div>
+          </div>
+          <div class="sop-step done">
+            <span class="sop-step-badge badge-done">✅ 期中完成</span>
+            <div style="font-weight: 700; color: #fff;">階段 2：目標與定位</div>
+            <div style="color: var(--text-muted); margin-top: 2px;">SMART、三超、STP</div>
+          </div>
+          <div class="sop-step done">
+            <span class="sop-step-badge badge-done">✅ 期中完成</span>
+            <div style="font-weight: 700; color: #fff;">階段 3：方案發想</div>
+            <div style="color: var(--text-muted); margin-top: 2px;">4P 方案與 MVP 原型</div>
+          </div>
+          <div class="sop-step current">
+            <span class="sop-step-badge badge-new">🏆 期末新增</span>
+            <div style="font-weight: 700; color: #fff;">階段 4：執行與控制</div>
+            <div style="color: var(--text-muted); margin-top: 2px;">損益、供應鏈、甘特圖、KPI</div>
+          </div>
+          <div class="sop-step current">
+            <span class="sop-step-badge badge-new">🏆 期末完成</span>
+            <div style="font-weight: 700; color: #fff;">階段 5：整合與發布</div>
+            <div style="color: var(--text-muted); margin-top: 2px;">完整網站與公開部署</div>
+          </div>
+        </div>
+
+        <div class="final-jump-nav">
+          <a href="#final-onion" class="jump-pill">1. 產品三層次與盲點修補</a>
+          <a href="#final-finance" class="jump-pill">2. 初期預算與損益平衡</a>
+          <a href="#final-supply" class="jump-pill">3. 資源供應鏈與風險備案</a>
+          <a href="#final-gantt" class="jump-pill">4. 12 週視覺化甘特圖</a>
+          <a href="#final-pr" class="jump-pill">5. 公關事件與促銷方案</a>
+          <a href="#final-kpi" class="jump-pill">6. 30/60/90 天 KPI 與軸轉</a>
+        </div>
+      </div>
+
+      <!-- Module 1: 產品三層次洋蔥模型與期中盲點修補 -->
+      <article class="module-card" id="final-onion">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">期末步驟 1</span>
+            <h3 class="module-title">產品三層次洋蔥模型與期中盲點修補</h3>
+          </div>
+          <span class="module-tag">產品整體概念 + 投資人視角</span>
+        </div>
+
+        <div class="onion-layout">
+          <div class="onion-visual">
+            <div class="onion-ring onion-outer">
+              <span class="onion-outer-label">延伸利益 (Augmented)</span>
+              <div class="onion-ring onion-middle">
+                <span class="onion-middle-label">有形產品 (Actual)</span>
+                <div class="onion-ring onion-core">
+                  核心利益<br>健康不孤單<br>零課金社交
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="onion-details">
+            <div class="onion-item">
+              <h4 style="color: var(--primary); font-size: 1rem;">🔴 核心利益（Core Benefit）</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                告別課金剝削與一人慢跑的孤獨感，讓青年跑者在安全、零壓力的情境下獲得「持續運動的陪伴動力」與「真誠同頻的社交歸屬」。
+              </p>
+            </div>
+            <div class="onion-item middle">
+              <h4 style="color: var(--secondary); font-size: 1rem;">🔵 有形產品（Actual Product）</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                Pace Match 均速智能配對卡、同城安全熱門路線清單（萬能操場／老街溪步道／青塘園／河濱）、免費試跑意向表單與「同頻夜跑聯名應援包（能量膠＋反光手環＋品牌折價券）」。
+              </p>
+            </div>
+            <div class="onion-item outer">
+              <h4 style="color: #D8B4FE; font-size: 1rem;">🟣 延伸利益（Augmented Product）</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                配對後自動產生「安全守護報平安短網址」、校園/社團實名公約認證、完賽打卡社群徽章、LINE 團跑提醒推播與異業運動裝備專屬回饋。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="font-size: 1.05rem; margin-bottom: 0.9rem; color: var(--accent);">🔍 投資人視角：期中企劃 2 大商業盲點與修補解方</h4>
+        <div class="blindspot-grid">
+          <div class="blindspot-card">
+            <div style="font-weight: 800; color: #FF6B9A; font-size: 0.95rem;">⚠️ 商業盲點一：線下見面約跑的安全與信任門檻</div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.45rem;">
+              陌生網友線下見面容易讓女性跑者與新手卻步；若只強調「免費配對」，缺乏信任憑證將導致配對成功卻無人實際出門開跑。
+            </p>
+            <div class="blindspot-fix">
+              <strong style="color: #4ADE80;">✅ 具體修補解方：</strong>導入「校園信箱／學生證輕量實名徽章」，初期限定於<strong>照明充足、人流高的官方示範路線</strong>（如大學操場、老街溪光廊），並強制提供「親友報平安連結」與「2 人以上微團跑模式」，大幅降低初次赴約風險。
+            </div>
+          </div>
+
+          <div class="blindspot-card">
+            <div style="font-weight: 800; color: #FF6B9A; font-size: 0.95rem;">⚠️ 商業盲點二：「100% 免費」模式缺乏明確營收閉環</div>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.45rem;">
+              期中主張核心功能永久 0 元，但投資人會質疑：若沒有清晰單位經濟模型與現金流來源，專案在推廣期後將難以為繼。
+            </p>
+            <div class="blindspot-fix">
+              <strong style="color: #4ADE80;">✅ 具體修補解方：</strong>堅持「核心社交永遠免費」，但在外圍打造<strong>「同頻夜跑聯名應援包（NT$ 399）」</strong>與在地運動品牌折價券導購分潤，採零庫存預購制創造穩定毛利，支撐平台永續營運。
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 2: 初期預算與損益平衡試算表 -->
+      <article class="module-card" id="final-finance">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">期末步驟 2</span>
+            <h3 class="module-title">定價策略、初期預算與損益平衡試算</h3>
+          </div>
+          <span class="module-tag">啟動資金 NT$ 32,000 · 互動 BEP 試算</span>
+        </div>
+
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.4rem;">
+          延續個人微型創業輕資產精神，核心配對功能維持 <strong>0 元免費</strong>，並以<strong>「價值導向定價＋異業組合錨定」</strong>設計可支撐營運的變現載體——<strong>同頻夜跑聯名應援包（3 入能量膠＋反光安全手環＋在地運動品牌 NT$ 100 折價券）</strong>，單組售價 <strong>NT$ 399</strong>（市價單買總值超過 NT$ 520），兼顧高 CP 值與健康毛利。
+        </p>
+
+        <div class="finance-grid">
+          <!-- Fixed Cost Table -->
+          <div>
+            <h4 style="font-size: 1rem; margin-bottom: 0.7rem; color: #fff;">1. 初期開辦預算表（固定成本）</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>預算項目</th>
+                    <th>用途說明</th>
+                    <th class="num">金額 (NT$)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>網域與自動化工具</td>
+                    <td>GitHub Pages $0，自訂網域年費與表單串接</td>
+                    <td class="num">2,500</td>
+                  </tr>
+                  <tr>
+                    <td>視覺與宣傳打樣</td>
+                    <td>反光貼紙、校園海報與 QR Code 識別卡印刷</td>
+                    <td class="num">6,500</td>
+                  </tr>
+                  <tr>
+                    <td>首波團跑公測物資</td>
+                    <td>報平安識別手環、補水站飲品與現場標誌</td>
+                    <td class="num">8,000</td>
+                  </tr>
+                  <tr>
+                    <td>事件行銷贈品預算</td>
+                    <td>挑戰活動小贈品、KOC 體驗聯名毛巾</td>
+                    <td class="num">6,000</td>
+                  </tr>
+                  <tr>
+                    <td>合規諮詢與預備金</td>
+                    <td>個資告知範本確認與緊急應變週轉金</td>
+                    <td class="num">9,000</td>
+                  </tr>
+                  <tr class="total-row">
+                    <td colspan="2">固定成本合計（初期總投入）</td>
+                    <td class="num">32,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Variable Cost Table -->
+          <div>
+            <h4 style="font-size: 1rem; margin-bottom: 0.7rem; color: #fff;">2. 單組變動成本與售價結構（NT$ 399 / 組）</h4>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>成本 / 收益項目</th>
+                    <th>單組明細</th>
+                    <th class="num">金額 (NT$)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>單組定價（營收）</td>
+                    <td>聯名應援包（含折價券導購權益）</td>
+                    <td class="num" style="color: var(--secondary); font-weight: 700;">399</td>
+                  </tr>
+                  <tr>
+                    <td>能量膠 / 機能補給</td>
+                    <td>團購批發 3 入（與運動商行合作）</td>
+                    <td class="num">-120</td>
+                  </tr>
+                  <tr>
+                    <td>反光手環與包材貼紙</td>
+                    <td>夜間安全配備與防潮牛皮夾鏈袋</td>
+                    <td class="num">-45</td>
+                  </tr>
+                  <tr>
+                    <td>物流包材與雜支</td>
+                    <td>賣貨便出貨包裝與手續雜費攤提</td>
+                    <td class="num">-15</td>
+                  </tr>
+                  <tr class="total-row">
+                    <td>變動成本合計</td>
+                    <td>毛利率 54.9%</td>
+                    <td class="num">180</td>
+                  </tr>
+                  <tr class="total-row">
+                    <td style="color: var(--accent);">單組貢獻毛利</td>
+                    <td>399 − 180</td>
+                    <td class="num" style="color: var(--accent);">219</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Break-Even Calculator -->
+        <div class="bep-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <strong style="color: var(--secondary); font-size: 1rem;">🧮 損益平衡點（BEP）公式與互動試算模擬器</strong>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">BEP ＝ 固定成本 ÷（售價 − 變動成本）</span>
+          </div>
+
+          <div class="bep-metrics">
+            <div class="bep-stat">
+              <div class="bep-stat-val" id="bepFixedDisplay">NT$ 32,000</div>
+              <div class="bep-stat-label">初期固定成本</div>
+            </div>
+            <div class="bep-stat">
+              <div class="bep-stat-val" id="bepMarginDisplay">NT$ 219</div>
+              <div class="bep-stat-label">單組貢獻毛利</div>
+            </div>
+            <div class="bep-stat">
+              <div class="bep-stat-val" id="bepRateDisplay">54.9%</div>
+              <div class="bep-stat-label">毛利率</div>
+            </div>
+            <div class="bep-stat">
+              <div class="bep-stat-val" id="bepUnitsDisplay" style="color: #4ADE80;">147 組</div>
+              <div class="bep-stat-label">損益平衡門檻（BEP）</div>
+            </div>
+          </div>
+
+          <div class="bep-controls">
+            <div>
+              <div class="slider-label">
+                <span>模擬調整單組售價</span>
+                <span id="priceSliderVal" style="color: var(--secondary);">NT$ 399</span>
+              </div>
+              <input type="range" id="priceSlider" class="range-input" min="299" max="599" step="10" value="399" oninput="updateBepCalc()">
+            </div>
+            <div>
+              <div class="slider-label">
+                <span>模擬調整固定成本</span>
+                <span id="fixedSliderVal" style="color: var(--secondary);">NT$ 32,000</span>
+              </div>
+              <input type="range" id="fixedSlider" class="range-input" min="20000" max="60000" step="2000" value="32000" oninput="updateBepCalc()">
+            </div>
+          </div>
+        </div>
+
+        <h4 style="font-size: 1rem; margin-bottom: 0.7rem; color: #fff;">3. 前 3 個月營收與累計現金流預估表（基準：NT$ 399 / 組）</h4>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>月份 / 階段</th>
+                <th class="num">預估銷量</th>
+                <th class="num">當月營收 (NT$)</th>
+                <th class="num">變動成本 (NT$)</th>
+                <th class="num">貢獻毛利 (NT$)</th>
+                <th class="num">累計組數</th>
+                <th class="num">累計淨利 / 損益狀態</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>第 1 月（M1 驗證期）</td>
+                <td class="num">35 組</td>
+                <td class="num">13,965</td>
+                <td class="num">6,300</td>
+                <td class="num">7,665</td>
+                <td class="num">35 組</td>
+                <td class="num" style="color: #FF6B9A;">-24,335（回收期）</td>
+              </tr>
+              <tr>
+                <td>第 2 月（M2 成長期）</td>
+                <td class="num">55 組</td>
+                <td class="num">21,945</td>
+                <td class="num">9,900</td>
+                <td class="num">12,045</td>
+                <td class="num">90 組</td>
+                <td class="num" style="color: var(--accent);">-12,290（逼近門檻）</td>
+              </tr>
+              <tr class="total-row">
+                <td>第 3 月（M3 損益平衡期）</td>
+                <td class="num">70 組</td>
+                <td class="num">27,930</td>
+                <td class="num">12,600</td>
+                <td class="num">15,330</td>
+                <td class="num">160 組</td>
+                <td class="num" style="color: #4ADE80;">+3,040 ✅ 正式獲利</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Module 3: 資源供應鏈與風險應變備案 -->
+      <article class="module-card" id="final-supply">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">期末步驟 3</span>
+            <h3 class="module-title">資源供應鏈盤點與上市風險控管備案</h3>
+          </div>
+          <span class="module-tag">SOP 階段 4 · Plan B 機制</span>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 1.4rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>資源構面</th>
+                <th>具體合作資源 / 工具配置</th>
+                <th>成本控管與合規重點</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>數位開發與主機</strong></td>
+                <td>GitHub Pages 靜態託管、Google Antigravity 敏捷迭代、Google 表單＋LINE 官方帳號</td>
+                <td>零伺服器月租費；保留版本紀錄與快速回滾能力</td>
+              </tr>
+              <tr>
+                <td><strong>應援包供應鏈</strong></td>
+                <td>在地運動營養商行（能量膠）、桃園客製反光手環供應商，採「週三截單、週五出貨」接單制</td>
+                <td>零庫存積壓風險，有效控管食品效期與現金流</td>
+              </tr>
+              <tr>
+                <td><strong>金流與物流串接</strong></td>
+                <td>7-ELEVEN 賣貨便／全家好賣+（免月租費、支援超取貨到付款）＋校園面交自取點</td>
+                <td>不自建儲值金流系統，大幅降低資安與法規風險</td>
+              </tr>
+              <tr>
+                <td><strong>法規與個資合規</strong></td>
+                <td>遵守《個人資料保護法》告知義務、僅收集暱稱／配速區間／聯繫方式、禁止未授權公開個資</td>
+                <td>制定《線下安全團跑公約》並聲明本平台非商業保險機構</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="font-size: 1rem; color: var(--accent);">🛡️ 上市後 3 大營運風險與緊急應變備案（Plan B）</h4>
+        <div class="risk-grid">
+          <div class="risk-card high">
+            <span class="risk-badge">高風險 · 安全信任</span>
+            <h5 style="font-size: 0.98rem; color: #fff; margin-bottom: 0.45rem;">風險一：線下約跑發生騷擾或安全爭議</h5>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              若發生失約、不當言行或夜間路線安全疑慮，將嚴重打擊社群口碑。
+            </p>
+            <p style="font-size: 0.85rem; color: #CBD5E1; margin-top: 0.6rem;">
+              <strong>Plan B：</strong>即時啟動一鍵檢舉停權機制、將單對單配對預設切換為「3～5 人同頻小團跑」，且 24 小時內由創辦人追蹤處理並移除高風險路線。
+            </p>
+          </div>
+
+          <div class="risk-card mid">
+            <span class="risk-badge">中風險 · 雙邊冷啟動</span>
+            <h5 style="font-size: 0.98rem; color: #fff; margin-bottom: 0.45rem;">風險二：初期同區域跑友過少、配對失敗</h5>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              單一城市或特定配速區間若人數不足，新用戶容易因「配不到人」而流失。
+            </p>
+            <p style="font-size: 0.85rem; color: #CBD5E1; margin-top: 0.6rem;">
+              <strong>Plan B：</strong>初期聚焦「桃園萬能科大／中壢老街溪」單一密度據點深耕，並由創辦人親自擔任「固定領跑員」週五夜跑開團，確保 100% 有人可約。
+            </p>
+          </div>
+
+          <div class="risk-card low">
+            <span class="risk-badge">中低風險 · 供應與客訴</span>
+            <h5 style="font-size: 0.98rem; color: #fff; margin-bottom: 0.45rem;">風險三：聯名應援包缺貨或假帳號灌水</h5>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              活動爆單可能導致反光手環或能量膠延遲出貨；社群曝光後也可能吸引廣告帳號。
+            </p>
+            <p style="font-size: 0.85rem; color: #CBD5E1; margin-top: 0.6rem;">
+              <strong>Plan B：</strong>預先備妥第 2 家備援批發商；開放「預購排程通知＋7 天不滿意無條件退費」，並以人工＋Email 驗證阻擋可疑機器人名單。
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 4: 12 週視覺化執行甘特圖 -->
+      <article class="module-card" id="final-gantt">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">期末步驟 4</span>
+            <h3 class="module-title">專案落地 12 週視覺化執行甘特圖</h3>
+          </div>
+          <span class="module-tag">W1–W12 · 4 階段查核點</span>
+        </div>
+
+        <div class="gantt-wrap">
+          <div class="gantt-grid">
+            <!-- Header -->
+            <div class="gantt-row">
+              <div class="gantt-head task-col">階段 / 核心任務</div>
+              <div class="gantt-head">W1</div>
+              <div class="gantt-head">W2</div>
+              <div class="gantt-head">W3</div>
+              <div class="gantt-head">W4</div>
+              <div class="gantt-head">W5</div>
+              <div class="gantt-head">W6</div>
+              <div class="gantt-head">W7</div>
+              <div class="gantt-head">W8</div>
+              <div class="gantt-head">W9</div>
+              <div class="gantt-head">W10</div>
+              <div class="gantt-head">W11</div>
+              <div class="gantt-head">W12</div>
+            </div>
+
+            <!-- Phase 1 -->
+            <div class="gantt-row">
+              <div class="gantt-task-info">
+                <div class="gantt-task-title">階段一｜籌備打樣期</div>
+                <div class="gantt-task-sub">網站升級、路線場勘、應援包打樣</div>
+              </div>
+              <div class="gantt-cells">
+                <div class="gantt-bar bar-p1">W1–W3 籌備定案</div>
+              </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="gantt-row">
+              <div class="gantt-task-info">
+                <div class="gantt-task-title">階段二｜種子用戶預熱期</div>
+                <div class="gantt-task-sub">招募 30 位校園種子跑友與試跑訪談</div>
+              </div>
+              <div class="gantt-cells">
+                <div class="gantt-bar bar-p2">W4–W6 種子冷啟動</div>
+              </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="gantt-row">
+              <div class="gantt-task-info">
+                <div class="gantt-task-title">階段三｜正式上市推廣期</div>
+                <div class="gantt-task-sub">事件行銷、KOC 開箱、應援包預購</div>
+              </div>
+              <div class="gantt-cells">
+                <div class="gantt-bar bar-p3">W7–W9 正式上市爆發</div>
+              </div>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="gantt-row">
+              <div class="gantt-task-info">
+                <div class="gantt-task-title">階段四｜數據復盤迭代期</div>
+                <div class="gantt-task-sub">檢核留存率、擴點與 BEP 損益追蹤</div>
+              </div>
+              <div class="gantt-cells">
+                <div class="gantt-bar bar-p4">W10–W12 復盤與擴張</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gantt-milestones">
+          <div class="milestone-box">
+            <strong style="color: #C4B5FD;">📌 W3 查核點（籌備完成）</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">完成《約跑天堂》期末版網站上線、3 條中壢示範安全路線審核與供應商小量打樣確認。</p>
+          </div>
+          <div class="milestone-box">
+            <strong style="color: var(--secondary);">📌 W6 查核點（預熱驗證）</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">回收 25 份以上真實跑友體驗問卷，並產出 8 支以上夜跑破風短影音回填社群證明。</p>
+          </div>
+          <div class="milestone-box">
+            <strong style="color: var(--primary-light);">📌 W9 查核點（上市動能）</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">達成單月 50 組聯名應援包預購、累積 200+ 註冊名單與 20 則 UGC 挑戰貼文。</p>
+          </div>
+          <div class="milestone-box">
+            <strong style="color: #4ADE80;">📌 W12 查核點（獲利里程碑）</strong>
+            <p style="color: var(--text-muted); margin-top: 4px;">累計成交突破 147 組（跨過 BEP 損益平衡），完成第二季桃園青埔／雙北擴點藍圖。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 5: 公關事件行銷與心理溢價促銷企劃 -->
+      <article class="module-card" id="final-pr">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">期末步驟 5</span>
+            <h3 class="module-title">公關事件行銷（CH07）與心理溢價促銷方案（CH08）</h3>
+          </div>
+          <span class="module-tag">低成本話題裂變 + 保本檢核</span>
+        </div>
+
+        <div class="promo-grid">
+          <div class="promo-panel" style="border-top: 4px solid var(--secondary);">
+            <div style="font-size: 0.78rem; color: var(--secondary); font-weight: 800; margin-bottom: 0.3rem;">CH07 · 零 / 低預算事件行銷企劃</div>
+            <h4 style="font-size: 1.15rem; color: #fff;">🔥 《夜跑盲盒配速挑戰：6 分 30 秒不準超車》</h4>
+            <ul class="promo-list">
+              <li><strong>反差感設計：</strong>顛覆路跑比賽「追求最快」的思維，改玩「<strong>誰能把配速最精準維持在 6:30/km 誤差 ±5 秒內</strong>」，讓新手也能贏過馬拉松老手！</li>
+              <li><strong>社交貨幣傳播鏈：</strong>兩位陌生同頻跑友配對完賽 3K 後，拍攝合照與手環軌跡截圖發佈 IG Reels / Threads 並標記 <code>#約跑天堂不超車挑戰</code>，即可參加本週人氣搭檔票選。</li>
+              <li><strong>執行預算控制：</strong>總預算壓在 <strong>NT$ 1,500 以內</strong>（以自家應援包與飲品贈品支應），換取校園與跑團自然轉發擴散。</li>
+              <li><strong>導流轉化設計：</strong>每則貼文置頂「免費配對入口」與當週固定開跑據點，將流量無縫導入試跑登記表單。</li>
+            </ul>
+          </div>
+
+          <div class="promo-panel" style="border-top: 4px solid var(--primary);">
+            <div style="font-size: 0.78rem; color: var(--primary-light); font-weight: 800; margin-bottom: 0.3rem;">CH08 · 拒絕流血殺價的心理溢價促銷</div>
+            <h4 style="font-size: 1.15rem; color: #fff;">🎁 《開學破風不孤單 · 雙人配速啟程禮盒》</h4>
+            <ul class="promo-list">
+              <li><strong>情感名目包裝：</strong>拒絕冰冷的「全館 8 折」流血促銷，改以「<strong>開學找回自律節奏，和你的破風搭檔一起出發</strong>」提升情緒價值與品牌認同。</li>
+              <li><strong>贈品溢價機制：</strong>維持 NT$ 399 定價不降價，限時加贈「<strong>客製配速目標號碼布貼＋專屬安全報平安卡</strong>」（實際贈品成本僅 <strong>NT$ 15</strong>，但跑友感知價值逾 NT$ 150）。</li>
+              <li><strong>促銷保本檢核：</strong>加贈後單組總變動成本為 180 + 15 ＝ <strong>NT$ 195</strong>，每組仍保有 <strong>NT$ 204 淨毛利（毛利率 51.1%）</strong>，確保賣越多越穩健、絕不虧本衝量。</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Module 6: 30 / 60 / 90 天量化 KPI 儀表板與 Pivot 機制 -->
+      <article class="module-card" id="final-kpi">
+        <div class="module-header">
+          <div class="module-title-wrap">
+            <span class="module-num">期末步驟 6</span>
+            <h3 class="module-title">30 / 60 / 90 天量化 KPI 儀表板與軸轉（Pivot）機制</h3>
+          </div>
+          <span class="module-tag">數據驅動迭代 · 預警紅線</span>
+        </div>
+
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.3rem;">
+          拒絕憑感覺經營！每週日固定檢視官網流量、配對轉化、應援包成交與回購／回訪率四大指標。每次團跑與訂單皆隨附 <strong>3 題 QR Code 極簡滿意度問卷</strong>，填寫即贈下次補給免運券，持續蒐集第一手跑友情報。
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card d30">
+            <div class="kpi-phase" style="color: var(--secondary);">上線 30 天｜驗證期</div>
+            <div style="font-size: 1.05rem; font-weight: 800; color: #fff;">冷啟動與需求驗證</div>
+            <div class="kpi-bar-row">
+              <div class="kpi-bar-label"><span>不重複訪客</span><span>300 人</span></div>
+              <div class="kpi-progress"><div class="kpi-progress-fill" style="width: 38%; background: var(--secondary);"></div></div>
+            </div>
+            <div class="kpi-bar-row">
+              <div class="kpi-bar-label"><span>試跑表單轉化率</span><span>≥ 12%</span></div>
+              <div class="kpi-progress"><div class="kpi-progress-fill" style="width: 60%; background: var(--secondary);"></div></div>
+            </div>
+            <div class="kpi-bar-row">
+              <div class="kpi-bar-label"><span>應援包成交 / 滿意度</span><span>35 組 · 4.7/5</span></div>
+              <div class="kpi-progress"><div class="kpi-progress-fill" style="width: 24%; background: var(--secondary);"></div></div>
+            </div>
+          </div>
+
+          <div class="kpi-card d60">
+            <div class="kpi-phase" style="color: var(--accent);">上線 60 天｜成長期</div>
+            <div style="font-size: 1.05rem; font-weight: 800; color: #fff;">社群裂變與回訪強化</div>
+            <div class="kpi-bar-row">
+              <div class="kpi-bar-label"><span>累計不重複訪客</span><span>800 人</span></div>
+              <div class="kpi-progress"><div class="kpi-progress-fill" style="width: 68%; background: var(--accent);"></div></div>
+            </div>
+            <div class="kpi-bar-row">
+              <div class="kpi-bar-label"><span>挑戰貼文 UGC 累計</span><span>20 則</span></div>
+              <div class="kpi-progress"><div class="kpi-progress-fill" style="width: 65%; background: var(--accent);"></div></div>
+            </div>
+            <div class="kpi-bar-row">
+              <div class="kpi-bar-label"><span>累計成交 / 回購率</span><span>90 組 · ≥ 25%</span></div>
+              <div class="kpi-progress"><div class="kpi-progress-fill" style="width: 61%; background: var(--accent);"></div></div>
+            </div>
+          </div>
+
+          <div class="kpi-card d90">
+            <div class="kpi-phase" style="color: #4ADE80;">上線 90 天｜獲利期</div>
+            <div style="font-size: 1.05rem; font-weight: 800; color: #fff;">跨過損益平衡與擴點</div>
+            <div class="kpi-bar-row">
+              <div class="kpi-bar-label"><span>累計成交組數（BEP 147）</span><span>160 組</span></div>
+              <div class="kpi-progress"><div class="kpi-progress-fill" style="width: 100%; background: #4ADE80;"></div></div>
+            </div>
+            <div class="kpi-bar-row">
+              <div class="kpi-bar-label"><span>高黏著 LINE 社群成員</span><span>80+ 人</span></div>
+              <div class="kpi-progress"><div class="kpi-progress-fill" style="width: 85%; background: #4ADE80;"></div></div>
+            </div>
+            <div class="kpi-bar-row">
+              <div class="kpi-bar-label"><span>目標客單價（含加購）</span><span>NT$ 450</span></div>
+              <div class="kpi-progress"><div class="kpi-progress-fill" style="width: 90%; background: #4ADE80;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="font-size: 1rem; color: #FF6B9A; margin-top: 0.5rem;">🚨 軸轉（Pivot）決策觸發預警紅線</h4>
+        <div class="pivot-grid">
+          <div class="pivot-alert">
+            <strong style="color: #FF6B9A;">預警紅線一｜有流量但無人報名配對</strong>
+            <p style="color: var(--text-muted); margin-top: 0.45rem;">
+              若上線 <strong>30 天訪客達 300 人，但試跑表單轉化率低於 3%</strong> ➔ 立即檢討首頁信任證明與安全訴求，補上「實拍校園團跑花絮、創辦人領跑介紹、安全路線實景圖」，並簡化表單欄位。
+            </p>
+          </div>
+
+          <div class="pivot-alert">
+            <strong style="color: #FF6B9A;">預警紅線二｜首購滿意度高但回購/回跑率偏低</strong>
+            <p style="color: var(--text-muted); margin-top: 0.45rem;">
+              若問卷滿意度 ≥ 4.5 分，但 <strong>60 天應援包回購率低於 15% 或二次出席率低於 20%</strong> ➔ 調整為「小包裝雙週補給訂閱」與「每週固定時段配速班表」，並透過 LINE 主動提醒約跑與補貨。
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <!-- Sign Up Form (MVP Test) -->
     <section class="container" id="signup">
       <div class="signup-card">
@@ -1068,7 +2341,7 @@
   <footer>
     <div style="max-width: 800px; margin: 0 auto;">
       <p style="font-weight: 700; color: #fff; margin-bottom: 0.4rem;">《約跑天堂 RunParadise》微型創業專案</p>
-      <p>萬能科技大學《創意發想與實踐》期中報告成果 | 授課教師：邱俊維 博士</p>
+      <p>萬能科技大學《創意發想與實踐》期中＋期末完整報告成果 | 授課教師：邱俊維 博士</p>
       <div class="footer-badge">
         🚀 靜態網站透過 GitHub Pages 零主機成本部署發布 · 綠色低碳數位原型
       </div>
@@ -1173,6 +2446,23 @@
       setTimeout(() => {
         toast.className = toast.className.replace('show', '');
       }, 3500);
+    }
+
+    // Interactive Break-Even Point (BEP) Calculator
+    function updateBepCalc() {
+      const variableCost = 180;
+      const price = Number(document.getElementById('priceSlider').value);
+      const fixedCost = Number(document.getElementById('fixedSlider').value);
+      const margin = price - variableCost;
+      const marginRate = (margin / price) * 100;
+      const bepUnits = margin > 0 ? Math.ceil(fixedCost / margin) : 0;
+
+      document.getElementById('priceSliderVal').innerText = `NT$ ${price.toLocaleString()}`;
+      document.getElementById('fixedSliderVal').innerText = `NT$ ${fixedCost.toLocaleString()}`;
+      document.getElementById('bepFixedDisplay').innerText = `NT$ ${fixedCost.toLocaleString()}`;
+      document.getElementById('bepMarginDisplay').innerText = `NT$ ${margin.toLocaleString()}`;
+      document.getElementById('bepRateDisplay').innerText = `${marginRate.toFixed(1)}%`;
+      document.getElementById('bepUnitsDisplay').innerText = margin > 0 ? `${bepUnits.toLocaleString()} 組` : '無法回收';
     }
   </script>
 </body>
